@@ -1,0 +1,125 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: white;
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+}
+
+.kotak {
+    background-color: #FEF0F5;
+    width: 500px;
+    padding: 20px;
+    border: 1px solid black;
+    border-radius: 10px;
+    margin-top: 5%;
+}
+
+.sub {
+    font-size: 12px;
+    color: #666666;
+    margin-top: 4px;
+    margin-bottom: 30px;
+}
+
+.baris {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid #999999;
+}
+
+.judul {
+    color: #666666;
+    font-size: 12px;
+    margin-top: 20px;
+}
+
+.kolom1 {
+    width: 200px;
+}
+
+.kolom2 {
+    width: 50px;
+    text-align: center;
+}
+
+.kolom3 {
+    width: 120px;
+    text-align: right;
+}
+
+.tebal {
+    font-weight: bold;
+}
+
+.kecil {
+    font-size: 11px;
+    color: #666666;
+    margin-top: 3px;
+}
+
+.hijau {
+    color: green;
+}
+
+.total-box {
+    background-color: white;
+    border-radius: 8px;
+    padding: 14px;
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+
+.metode {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.pilihan {
+    background-color: white;
+    border: 1px solid black;
+    border-radius: 8px;
+    padding: 10px;
+    font-size: 12px;
+    flex: 1;
+    text-align: center;
+}
+
+.tombol {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.btn-hitam {
+    background-color: black;
+    color: white;
+    text-decoration: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: bold;
+    flex: 2;
+    text-align: center;
+}
+
+.btn-putih {
+    background-color: white;
+    color: black;
+    text-decoration: none;
+    border: 1px solid black;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    flex: 1;
+    text-align: center;
+}

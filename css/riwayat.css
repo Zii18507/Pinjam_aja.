@@ -1,0 +1,148 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #F5F5F5;
+}
+
+a {
+  text-decoration: none;
+  color: black;
+  font-weight: bold;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  height: 80px;
+  padding: 0 30px;
+  background-color: #FA699E;
+}
+
+.logo {
+  width: 50px;
+}
+
+nav {
+  display: flex;
+  gap: 30px;
+  margin-left: auto;
+  margin-right: 60px;
+}
+
+.nama {
+  color: white;
+  font-size: 20px;
+}
+
+.foto {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background-color: #C4161C;
+  color: white;
+  font-size: 26px;
+  line-height: 50px;
+  text-align: center;
+}
+
+.menu-link:hover {
+  color: #faf6f6;
+}
+
+.judul-besar {
+  font-size: 42px;
+  font-weight: 800;
+  color: #1a1a1a;
+  margin: 30px 40px 0 40px;
+}
+
+.keterangan {
+  color: #555;
+  font-size: 17px;
+  margin: 5px 40px 30px 40px;
+}
+
+.tabel-riwayat {
+  background: white;
+  border: 1px solid #c9c9c9;
+  border-radius: 15px;
+  overflow: hidden;
+  margin: 0 40px 40px 40px;
+  min-height: 420px;
+}
+
+.kepala-tabel {
+  background: #F48FB1;
+  display: grid;
+  grid-template-columns: 2.2fr 1fr 1.4fr 1.2fr 1.5fr 0.4fr;
+  padding: 18px 20px;
+  font-weight: 800;
+  font-size: 15px;
+  color: #222;
+  border-bottom: 1px solid #c9c9c9;
+  align-items: center;
+}
+
+.baris {
+  display: grid;
+  grid-template-columns: 2.2fr 1fr 1.4fr 1.2fr 1.5fr 0.4fr;
+  padding: 20px;
+  align-items: center;
+  border-bottom: 1px solid #c9c9c9;
+  font-size: 15px;
+  background: white;
+}
+
+.foto-dan-nama {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.foto-barang {
+  font-weight: 800;
+  font-size: 15px;
+  line-height: 1.2;
+  width: 55px;
+  color: #333;
+}
+
+.nama-barang {
+  font-weight: 600;
+  color: #333;
+}
+
+.tanggal-pinjam,
+.tanggal-kembali,
+.total-biaya {
+  color: #555;
+  font-weight: 600;
+}
+
+.status {
+  font-weight: 800;
+}
+
+.status-menunggu {
+  color: #1A4FA0;
+}
+
+.status-selesai {
+  color: #2ECC71;
+}
+
+.tombol-tambah {
+  background: none;
+  border: none;
+  font-size: 32px;
+  font-weight: 800;
+  cursor: pointer;
+  text-align: right;
+  color: #000;
+}
