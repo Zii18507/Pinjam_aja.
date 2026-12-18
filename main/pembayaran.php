@@ -1,18 +1,44 @@
 <?php
-    $idBarang   = isset($_GET['id_barang']) ? (int)$_GET['id_barang'] : 0;
-    $namaBarang = isset($_GET['nama_barang']) ? trim($_GET['nama_barang']) : 'Barang';
-    $harga      = isset($_GET['harga']) ? max(0, (int)$_GET['harga']) : 0;
-    $jumlah     = isset($_GET['jumlah']) ? max(1, (int)$_GET['jumlah']) : 1;
-    $jumlahHari = isset($_GET['jumlah_hari']) ? max(1, (int)$_GET['jumlah_hari']) : 1;
+require_once __DIR__ . '/../service/database.php';
 
-    
-    $subtotal   = $harga * $jumlah * $jumlahHari;
-    $diskon     = 0;
-    $totalBayar = max(0, $subtotal - $diskon);
+$mode       = $_GET['mode'] ?? 'pinjam';
+$idPinjam   = isset($_GET['id_pinjam']) ? (int)$_GET['id_pinjam'] : 0;
+$tambahHari = isset($_GET['tambah_hari']) ? max(1, (int)$_GET['tambah_hari']) : 1;
 
-    function rupiah($angka) {
-        return "Rp " . number_format((int)$angka, 0, ',', '.');
+$idBarang   = isset($_GET['id_barang']) ? (int)$_GET['id_barang'] : 0;
+$namaBarang = isset($_GET['nama_barang']) ? trim($_GET['nama_barang']) : 'Barang';
+$harga      = isset($_GET['harga']) ? max(0, (int)$_GET['harga']) : 0;
+$jumlah     = isset($_GET['jumlah']) ? max(1, (int)$_GET['jumlah']) : 1;
+$jumlahHari = isset($_GET['jumlah_hari']) ? max(1, (int)$_GET['jumlah_hari']) : 1;
+
+if ($mode === 'perpanjang' && $idPinjam > 0 && isset($db) && $db) {
+    $jumlahHari = $tambahHari;
+
+    // Ambil data pinjaman & harga barang dari DB (sesuaikan nama kolom jika di tabelmu beda)
+    $sql = "SELECT p.id_barang, p.jumlah, b.*
+        FROM barang_dipinjam p
+        LEFT JOIN barang b ON b.id = p.id_barang
+        WHERE p.id = ? LIMIT 1";
+    if ($stmt = $db->prepare($sql)) {
+        $stmt->bind_param("i", $idPinjam);
+        $stmt->execute();
+        $row = $stmt->get_result()->fetch_assoc();
+        if ($row) {
+            $idBarang   = (int)($row['id_barang'] ?? 0);
+            $jumlah     = max(1, (int)($row['jumlah'] ?? 1));
+            $namaBarang = $row['nama_barang'] ?: $namaBarang;
+            $harga = max(0, (int)($row['harga_sewa'] ?? $row['harga'] ?? $row['harga_per_hari'] ?? 0));
+        }
     }
+}
+
+$subtotal   = $harga * $jumlah * $jumlahHari;
+$diskon     = 0;
+$totalBayar = max(0, $subtotal - $diskon);
+
+function rupiah($angka) {
+    return "Rp " . number_format((int)$angka, 0, ',', '.');
+}
 ?>
 
 
@@ -56,10 +82,16 @@
         <p class="tebal"><?= rupiah($totalBayar) ?></p>
     </div>
 
-    <form method="POST" action="../service/proses_pinjam.php">
+    <?php $actionForm = ($mode === 'perpanjang') ? '../service/proses_perpanjangan.php' : '../service/proses_pinjam.php'; ?>
+    <form method="POST" action="<?= htmlspecialchars($actionForm, ENT_QUOTES, 'UTF-8') ?>">
         <input type="hidden" name="id_barang" value="<?= (int)$idBarang ?>">
         <input type="hidden" name="jumlah" value="<?= (int)$jumlah ?>">
         <input type="hidden" name="jumlah_hari" value="<?= (int)$jumlahHari ?>">
+        <?php if ($mode === 'perpanjang'): ?>
+            <input type="hidden" name="id_pinjam" value="<?= (int)$idPinjam ?>">
+            <input type="hidden" name="tambah_hari" value="<?= (int)$tambahHari ?>">
+        <?php endif; ?>
+        
 
         <div class="metode">
             <label class="pilihan">

@@ -96,7 +96,17 @@
                 <div class="tanggal-kembali"><?= (int)($row['jumlah_hari'] ?? 1) ?> hari</div>
                 <div class="total-biaya"><?= htmlspecialchars($totalBiaya, ENT_QUOTES, 'UTF-8') ?></div>
                 <div class="status <?= $kelasStatus ?>"><?= htmlspecialchars($statusRaw, ENT_QUOTES, 'UTF-8') ?></div>
-                <button class="tombol-tambah">+</button>
+                <?php if (strtolower(trim($statusRaw)) === 'dipinjam'): ?>
+                    <button
+                        type="button"
+                        class="tombol-tambah"
+                        data-id="<?= (int)$row['id'] ?>"
+                        data-nama="<?= htmlspecialchars($namaBarang, ENT_QUOTES, 'UTF-8') ?>"
+                        data-hari="<?= (int)$hariPinjam ?>"
+                    >+</button>
+                <?php else: ?>
+                    <span class="tombol-tambah" style="visibility: hidden;">+</span>
+                <?php endif; ?>
             </div>
         <?php endwhile; ?>
     <?php else: ?>
@@ -105,6 +115,32 @@
         </div>
     <?php endif; ?>
 </div>
+
+
+<div id="modalPerpanjang" class="modal-overlay" aria-hidden="true">
+    <div class="modal-kotak">
+        <h3 class="modal-judul">Perpanjang Peminjaman</h3>
+        <hr>
+        <p class="modal-info">Barang: <strong id="modalNamaBarang">-</strong></p>
+        <p class="modal-info">Durasi saat ini: <span id="modalHariLama">0</span> hari</p>
+
+        <form id="formPerpanjang" method="GET" action="pembayaran.php">
+            <input type="hidden" name="mode" value="perpanjang">
+            <input type="hidden" name="id_pinjam" id="modalIdPinjam">
+            <input type="hidden" name="nama_barang" id="modalInputNamaBarang">
+
+            <label for="tambahHari" class="modal-label">Tambah Hari Peminjaman</label>
+            <input id="tambahHari" type="number" name="tambah_hari" min="1" value="1" required class="modal-input">
+
+            <div class="modal-aksi">
+                <button type="button" id="tutupModal" class="modal-btn modal-btn-batal">Batal</button>
+                <button type="submit" class="modal-btn modal-btn-simpan">Pembayaran Tambahan</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="../js/riwayat_modal.js"></script>
 
 </body>
 </html>
