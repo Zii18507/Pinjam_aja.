@@ -15,7 +15,7 @@
         <img class="logo" src="../assets/logo.png" alt="Logo">
         <a class="Judull" href="home.php" style="font-weight: bold; font-size: 26px;">PINJAM AJA</a>
         <nav>
-            <a class="menu-link" href="">Pengembalian barang</a>
+            <a class="menu-link" href="../main/Pengembalian.php">Pengembalian barang</a>
             <a class="menu-link" href="../main/manajemen_barang.php">Manajemen barang</a>
             <a class="menu-link" href="../main/riwayat.php">Riwayat</a>
         </nav>
